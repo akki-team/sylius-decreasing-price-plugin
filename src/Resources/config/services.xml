@@ -1,3 +1,7 @@
 <container xmlns="http://symfony.com/schema/dic/services">
-
+    <imports>
+        <import resource="services/events.xml"/>
+        <import resource="services/forms.xml"/>
+        <import resource="services/processors.xml"/>
+    </imports>
 </container>

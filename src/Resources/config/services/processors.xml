@@ -1,0 +1,11 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service class="Akki\Plugin\SyliusPriceDegressionPlugin\OrderProcessor\ProductDegressionOrderProcessor"
+                 id="akki.sylius_price_degression_plugin.order_processor.product_degression_order_processor">
+            <argument type="service" id="sylius.calculator.product_variant_price"/>
+            <argument type="service" id="akki.repository.product_variant_degression"/>
+            <tag name="sylius.order_processor" priority="0" />
+        </service>
+    </services>
+</container>

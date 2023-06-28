@@ -1,0 +1,3 @@
+akki_sylius_price_degression_plugin_admin:
+    resource: "@AkkiSyliusPriceDegressionPlugin/Resources/config/routing/admin.yaml"
+    prefix: '/%sylius_admin.path_name%'

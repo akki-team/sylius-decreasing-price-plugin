@@ -1,0 +1,13 @@
+akki_sylius_admin_product_variant_degression:
+  resource: |
+    alias: akki.product_variant_degression
+    section: admin
+    templates: "@SyliusAdmin\\Crud"
+    redirect: update
+    grid: akki_sylius_admin_product_variant_degression
+    permission: true
+    vars:
+      all:
+        templates:
+          form: "@AkkiSyliusPriceDegressionPlugin/ProductVariantDegression/_form.html.twig"
+  type: sylius.resource

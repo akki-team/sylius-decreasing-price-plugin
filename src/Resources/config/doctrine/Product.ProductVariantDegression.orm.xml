@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<doctrine-mapping xmlns="https://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="https://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <mapped-superclass name="Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression"
+                       table="akki_product_variant_degression">
+
+        <id name="id" column="id" type="integer">
+            <generator strategy="AUTO"/>
+        </id>
+        <many-to-one field="variant" target-entity="Sylius\Component\Product\Model\ProductVariantInterface"
+                     inversed-by="priceDegressions">
+            <join-column name="variant_id" referenced-column-name="id" on-delete="CASCADE" nullable="false"/>
+        </many-to-one>
+        <field name="minimumQuantity" type="integer" column="minimum_quantity"/>
+        <field name="type" type="string" column="type"/>
+        <field name="amountReduction" type="integer" column="amount_reduction" nullable="true"/>
+        <field name="percentageReduction" type="integer" column="percentage_reduction" nullable="true"/>
+
+        <many-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface">
+            <join-table name="akki_product_variant_degression_channels">
+                <join-columns>
+                    <join-column name="product_variant_degression_id" referenced-column-name="id" nullable="false"
+                                 on-delete="CASCADE"/>
+                </join-columns>
+                <inverse-join-columns>
+                    <join-column name="channel_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
+                </inverse-join-columns>
+            </join-table>
+        </many-to-many>
+
+    </mapped-superclass>
+</doctrine-mapping>

@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+
+
+namespace Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product;
+
+use Sylius\Component\Channel\Model\ChannelsAwareInterface;
+use Sylius\Component\Core\Model\ProductVariant;
+use Sylius\Component\Resource\Model\ResourceInterface;
+
+interface ProductVariantDegressionInterface extends ResourceInterface, ChannelsAwareInterface
+{
+    public function getVariant(): ProductVariant;
+
+    public function setVariant(ProductVariant $variant): void;
+
+    public function getMinimumQuantity(): int;
+
+    public function setMinimumQuantity(int $minimumQuantity): void;
+
+    public function getType(): string;
+
+    public function setType(string $type): void;
+
+    public function getReduction(): ?int;
+
+    public function hasReduction(): bool;
+
+    public function setReduction(int $reduction): void;
+}

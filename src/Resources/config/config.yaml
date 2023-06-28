@@ -1,0 +1,52 @@
+parameters:
+  akki.form.type.product_variant_degression.validation_groups: [sylius]
+
+sylius_grid:
+  grids:
+    akki_sylius_admin_product_variant_degression:
+      driver:
+        name: doctrine/orm
+        options:
+          class: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression
+      fields:
+        variant:
+          label: akki.product_variant_degression.variant.label
+          type: string
+        minimum_quantity:
+          label: akki.product_variant_degression.minimum_quantity.label
+          type: string
+        value:
+          label: akki.product_variant_degression.minimum_quantity.label
+          type: twig
+          sortable: ~
+          path: .
+          options:
+            template: "@AkkiSyliusPriceDegressionPlugin/ProductVariantDegression/Grid/Field/_value.html.twig"
+
+      filters:
+      actions:
+        main:
+          create:
+            type: create
+        item:
+          update:
+            type: update
+          delete:
+            type: delete
+
+sylius_resource:
+  resources:
+    akki.product_variant_degression:
+      driver: doctrine/orm
+      classes:
+        model: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression
+        interface: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Channel\ProductVariantDegression
+        form: Akki\Plugin\SyliusPriceDegressionPlugin\Form\ProductVariantDegressionType
+
+sylius_ui:
+  events:
+    sylius.admin.product_variant_degression.form:
+      blocks:
+        content:
+          template: '@AkkiSyliusPriceDegressionPlugin/ProductVariantDegression/_content.html.twig'
+          priority: 100
