@@ -23,13 +23,6 @@ class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInte
 
     protected ?int $amountReduction = null;
 
-    protected Collection $channels;
-
-    public function __construct()
-    {
-        $this->channels = new ArrayCollection();
-    }
-
     public function getId(): int
     {
         return $this->id;
@@ -84,29 +77,5 @@ class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInte
             $this->amountReduction = $reduction;
             $this->percentageReduction = null;
         }
-    }
-
-    public function getChannels(): Collection
-    {
-        return $this->channels;
-    }
-
-    public function addChannel(ChannelInterface $channel): void
-    {
-        if (!$this->hasChannel($channel)) {
-            $this->channels->add($channel);
-        }
-    }
-
-    public function removeChannel(ChannelInterface $channel): void
-    {
-        if ($this->hasChannel($channel)) {
-            $this->channels->removeElement($channel);
-        }
-    }
-
-    public function hasChannel(ChannelInterface $channel): bool
-    {
-        return $this->channels->contains($channel);
     }
 }

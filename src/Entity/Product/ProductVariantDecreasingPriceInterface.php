@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product;
 
-use Sylius\Component\Channel\Model\ChannelsAwareInterface;
 use Sylius\Component\Core\Model\ProductVariant;
 use Sylius\Component\Resource\Model\ResourceInterface;
 
-interface ProductVariantDecreasingPriceInterface extends ResourceInterface, ChannelsAwareInterface
+interface ProductVariantDecreasingPriceInterface extends ResourceInterface
 {
     public function getVariant(): ProductVariant;
 

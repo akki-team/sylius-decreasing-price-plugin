@@ -19,18 +19,5 @@
         <field name="type" type="string" column="type"/>
         <field name="amountReduction" type="integer" column="amount_reduction" nullable="true"/>
         <field name="percentageReduction" type="integer" column="percentage_reduction" nullable="true"/>
-
-        <many-to-many field="channels" target-entity="Sylius\Component\Channel\Model\ChannelInterface">
-            <join-table name="akki_product_variant_decreasing_price_channels">
-                <join-columns>
-                    <join-column name="product_variant_decreasing_price_id" referenced-column-name="id" nullable="false"
-                                 on-delete="CASCADE"/>
-                </join-columns>
-                <inverse-join-columns>
-                    <join-column name="channel_id" referenced-column-name="id" nullable="false" on-delete="CASCADE"/>
-                </inverse-join-columns>
-            </join-table>
-        </many-to-many>
-
     </mapped-superclass>
 </doctrine-mapping>

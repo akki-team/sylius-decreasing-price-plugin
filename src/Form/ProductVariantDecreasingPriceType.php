@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusDecreasingPricePlugin\Form;
 
 use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice;
-use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -60,13 +59,6 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
                     ],
                     'required' => true,
                     'mapped' => false
-                ]
-            )
-            ->add('channels', ChannelChoiceType::class,
-                [
-                    'multiple' => true,
-                    'expanded' => true,
-                    'required' => false,
                 ]
             );
 
