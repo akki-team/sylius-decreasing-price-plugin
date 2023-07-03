@@ -2,9 +2,9 @@
 declare(strict_types=1);
 
 
-namespace Akki\Plugin\SyliusPriceDegressionPlugin\Form;
+namespace Akki\Plugin\SyliusDecreasingPricePlugin\Form;
 
-use Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression;
+use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice;
 use Sylius\Bundle\ChannelBundle\Form\Type\ChannelChoiceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
@@ -18,7 +18,7 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\NotNull;
 use Symfony\Component\Validator\Constraints\PositiveOrZero;
 
-final class ProductVariantDegressionType extends AbstractResourceType
+final class ProductVariantDecreasingPriceType extends AbstractResourceType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -72,16 +72,16 @@ final class ProductVariantDegressionType extends AbstractResourceType
 
         $builder->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event) {
             $form = $event->getForm();
-            /** @var ProductVariantDegression $productVariantDegression */
-            $productVariantDegression = $event->getData();
+            /** @var ProductVariantDecreasingPrice $productVariantDecreasingPrice */
+            $productVariantDecreasingPrice = $event->getData();
 
-            if (false === $productVariantDegression->hasReduction()) {
+            if (false === $productVariantDecreasingPrice->hasReduction()) {
                 return;
             }
 
-            $reduction = $productVariantDegression->getReduction();
+            $reduction = $productVariantDecreasingPrice->getReduction();
 
-            if ('amount' === $productVariantDegression->getType()) {
+            if ('amount' === $productVariantDecreasingPrice->getType()) {
                 $reduction = $reduction / 100;
             }
 
@@ -90,20 +90,20 @@ final class ProductVariantDegressionType extends AbstractResourceType
 
         $builder->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
             $form = $event->getForm();
-            /** @var ProductVariantDegression $productVariantDegression */
-            $productVariantDegression = $event->getData();
+            /** @var ProductVariantDecreasingPrice $productVariantDecreasingPrice */
+            $productVariantDecreasingPrice = $event->getData();
             $reduction = $form->get('value')->getData();
 
-            if ('amount' === $productVariantDegression->getType()) {
+            if ('amount' === $productVariantDecreasingPrice->getType()) {
                 $reduction = $reduction * 100;
             }
 
-            $productVariantDegression->setReduction($reduction);
+            $productVariantDecreasingPrice->setReduction($reduction);
         });
     }
 
     public function getBlockPrefix(): string
     {
-        return 'akki_product_variant_degression';
+        return 'akki_product_variant_decreasing_price';
     }
 }

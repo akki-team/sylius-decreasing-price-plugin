@@ -1,4 +1,4 @@
 suites:
     main:
-        namespace: Akki\SyliusPriceDegressionPlugin
-        psr4_prefix: Akki\SyliusPriceDegressionPlugingt
+        namespace: Akki\SyliusDecreasingPricePlugin
+        psr4_prefix: Akki\SyliusDecreasingPricePlugin

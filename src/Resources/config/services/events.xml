@@ -1,9 +1,9 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
 
-        <service class="Akki\Plugin\SyliusPriceDegressionPlugin\Menu\Admin\PriceDegressionMenuListener"
-                 id="akki.sylius_price_degression_plugin.menu.admin.price_degression_menu_listener">
-            <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="addPriceDegression"/>
+        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\Menu\Admin\DecreasingPriceMenuListener"
+                 id="akki.sylius_decreasing_price_plugin.menu.admin.decreasing_price_menu_listener">
+            <tag name="kernel.event_listener" event="sylius.menu.admin.main" method="addDecreasingPrice"/>
         </service>
 
     </services>

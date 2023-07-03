@@ -1,11 +1,11 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
 
-        <service class="Akki\Plugin\SyliusPriceDegressionPlugin\Form\ProductVariantDegressionType"
-                 id="akki.sylius_price_degression_plugin.form.product_variant_degression_type">
-            <argument>%akki.model.product_variant_degression.class%</argument>
-            <argument>%akki.form.type.product_variant_degression.validation_groups%</argument>
-            <tag name="form.type" alias="Akki\Plugin\SyliusPriceDegressionPlugin\Form\ProductVariantDegressionType"/>
+        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\Form\ProductVariantDecreasingPriceType"
+                 id="akki.sylius_decreasing_price_plugin.form.product_variant_decreasing_price_type">
+            <argument>%akki.model.product_variant_decreasing_price.class%</argument>
+            <argument>%akki.form.type.product_variant_decreasing_price.validation_groups%</argument>
+            <tag name="form.type" alias="Akki\Plugin\SyliusDecreasingPricePlugin\Form\ProductVariantDecreasingPriceType"/>
         </service>
     </services>
 </container>

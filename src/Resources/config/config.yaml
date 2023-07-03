@@ -1,27 +1,27 @@
 parameters:
-  akki.form.type.product_variant_degression.validation_groups: [sylius]
+  akki.form.type.product_variant_decreasing_price.validation_groups: [sylius]
 
 sylius_grid:
   grids:
-    akki_sylius_admin_product_variant_degression:
+    akki_sylius_admin_product_variant_decreasing_price:
       driver:
         name: doctrine/orm
         options:
-          class: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression
+          class: Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice
       fields:
         variant:
-          label: akki.product_variant_degression.variant.label
+          label: akki.product_variant_decreasing_price.variant.label
           type: string
         minimum_quantity:
-          label: akki.product_variant_degression.minimum_quantity.label
+          label: akki.product_variant_decreasing_price.minimum_quantity.label
           type: string
         value:
-          label: akki.product_variant_degression.minimum_quantity.label
+          label: akki.product_variant_decreasing_price.minimum_quantity.label
           type: twig
           sortable: ~
           path: .
           options:
-            template: "@AkkiSyliusPriceDegressionPlugin/ProductVariantDegression/Grid/Field/_value.html.twig"
+            template: "@AkkiSyliusDecreasingPricePlugin/ProductVariantDecreasingPrice/Grid/Field/_value.html.twig"
 
       filters:
       actions:
@@ -36,17 +36,17 @@ sylius_grid:
 
 sylius_resource:
   resources:
-    akki.product_variant_degression:
+    akki.product_variant_decreasing_price:
       driver: doctrine/orm
       classes:
-        model: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\ProductVariantDegression
-        interface: Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Channel\ProductVariantDegression
-        form: Akki\Plugin\SyliusPriceDegressionPlugin\Form\ProductVariantDegressionType
+        model: Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice
+        interface: Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Channel\ProductVariantDecreasingPriceInterface
+        form: Akki\Plugin\SyliusDecreasingPricePlugin\Form\ProductVariantDecreasingPriceType
 
 sylius_ui:
   events:
-    sylius.admin.product_variant_degression.form:
+    sylius.admin.product_variant_decreasing_price.form:
       blocks:
         content:
-          template: '@AkkiSyliusPriceDegressionPlugin/ProductVariantDegression/_content.html.twig'
+          template: '@AkkiSyliusDecreasingPricePlugin/ProductVariantDecreasingPrice/_content.html.twig'
           priority: 100

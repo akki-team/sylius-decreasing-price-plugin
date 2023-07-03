@@ -2,14 +2,14 @@
 declare(strict_types=1);
 
 
-namespace Akki\Plugin\SyliusPriceDegressionPlugin\DependencyInjection;
+namespace Akki\Plugin\SyliusDecreasingPricePlugin\DependencyInjection;
 
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
 
-final class AkkiSyliusPriceDegressionExtension extends Extension
+final class AkkiSyliusDecreasingPriceExtension extends Extension
 {
     public function load(array $configs, ContainerBuilder $container): void
     {

@@ -2,14 +2,14 @@
 declare(strict_types=1);
 
 
-namespace Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product;
+namespace Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductVariant;
 
-class ProductVariantDegression implements ProductVariantDegressionInterface
+class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInterface
 {
     protected ?int $id;
 
@@ -17,11 +17,11 @@ class ProductVariantDegression implements ProductVariantDegressionInterface
 
     protected int $minimumQuantity;
 
-    protected string $type;
+    protected string $type = 'percentage';
 
-    protected ?int $percentageReduction;
+    protected ?int $percentageReduction = null;
 
-    protected ?int $amountReduction;
+    protected ?int $amountReduction = null;
 
     protected Collection $channels;
 

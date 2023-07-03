@@ -1,3 +1,3 @@
-# AkkiPriceDegressionPlugin
+# AkkiDecreasingPricePlugin
 
 [Installation](/docs/install.md)

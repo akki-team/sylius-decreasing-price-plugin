@@ -2,20 +2,20 @@
 declare(strict_types=1);
 
 
-namespace Akki\Plugin\SyliusPriceDegressionPlugin\OrderProcessor;
+namespace Akki\Plugin\SyliusDecreasingPricePlugin\OrderProcessor;
 
-use Akki\Plugin\SyliusPriceDegressionPlugin\Entity\Product\DegressionsAwareInterface;
+use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPricesAwareInterface;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Order\Model\OrderInterface;
 use Sylius\Component\Order\Processor\OrderProcessorInterface;
 use Sylius\Component\Resource\Repository\RepositoryInterface;
 
-final class ProductDegressionOrderProcessor implements OrderProcessorInterface
+final class ProductDecreasingPriceOrderProcessor implements OrderProcessorInterface
 {
     public function __construct(
         private readonly ProductVariantPricesCalculatorInterface $productVariantPricesCalculator,
-        private readonly RepositoryInterface                     $productVariantDegressionRepository
+        private readonly RepositoryInterface                     $productVariantDecreasingPriceRepository
     )
     {
     }
@@ -32,13 +32,13 @@ final class ProductDegressionOrderProcessor implements OrderProcessorInterface
                 continue;
             }
 
-            if (false === $variant instanceof DegressionsAwareInterface) {
+            if (false === $variant instanceof ProductVariantDecreasingPricesAwareInterface) {
                 continue;
             }
 
-            $priceDegression = $variant->getPriceDegression($item->getQuantity());
+            /*$decreasingPrice = $variant->getDecreasingPrices($item->getQuantity());
 
-            if (null === $priceDegression) {
+            if (null === $decreasingPrice) {
                 continue;
             }
 
@@ -46,13 +46,13 @@ final class ProductDegressionOrderProcessor implements OrderProcessorInterface
 
             $price = $this->productVariantPricesCalculator->calculate($variant, $context);
 
-            if ($priceDegression->getType() === 'percentage') {
-                $price = $price * (1 - $priceDegression->getReduction() / 100);
+            if ($decreasingPrice->getType() === 'percentage') {
+                $price = $price * (1 - $decreasingPrice->getReduction() / 100);
             } else {
-                $price = $price - $priceDegression->getReduction();
+                $price = $price - $decreasingPrice->getReduction();
             }
 
-            $item->setUnitPrice((int)$price);
+            $item->setUnitPrice((int)$price);*/
         }
     }
 

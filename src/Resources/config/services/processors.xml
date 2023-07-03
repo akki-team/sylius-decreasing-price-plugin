@@ -1,10 +1,10 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
 
-        <service class="Akki\Plugin\SyliusPriceDegressionPlugin\OrderProcessor\ProductDegressionOrderProcessor"
-                 id="akki.sylius_price_degression_plugin.order_processor.product_degression_order_processor">
+        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\OrderProcessor\ProductDecreasingPriceOrderProcessor"
+                 id="akki.sylius_decreasing_price_plugin.order_processor.product_decreasing_price_order_processor">
             <argument type="service" id="sylius.calculator.product_variant_price"/>
-            <argument type="service" id="akki.repository.product_variant_degression"/>
+            <argument type="service" id="akki.repository.product_variant_decreasing_price"/>
             <tag name="sylius.order_processor" priority="0" />
         </service>
     </services>

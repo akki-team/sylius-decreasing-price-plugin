@@ -1,4 +1,4 @@
 akki:
     ui:
-        product_variant_degression:
+        product_variant_decreasing_price:
             label: Prix dégressifs

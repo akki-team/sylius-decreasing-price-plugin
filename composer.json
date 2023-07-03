@@ -1,5 +1,5 @@
 {
-  "name": "akki/sylius-price-degression-plugin",
+  "name": "akki/sylius-decreasing-price-plugin",
   "description": "A plugin to decrease the price of a product depending on the quantity.",
   "type": "sylius-plugin",
   "keywords": [
@@ -27,8 +27,8 @@
   },
   "autoload": {
     "psr-4": {
-      "Akki\\Plugin\\SyliusPriceDegressionPlugin\\": "src/",
-      "Tests\\Akki\\Plugin\\SyliusPriceDegressionPlugin\\": "tests/"
+      "Akki\\Plugin\\SyliusDecreasingPricePlugin\\": "src/",
+      "Tests\\Akki\\Plugin\\SyliusDecreasingPricePlugin\\": "tests/"
     }
   },
   "autoload-dev": {
