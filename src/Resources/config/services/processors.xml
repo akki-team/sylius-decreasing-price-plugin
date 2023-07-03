@@ -4,7 +4,8 @@
         <service class="Akki\Plugin\SyliusDecreasingPricePlugin\OrderProcessor\ProductDecreasingPriceOrderProcessor"
                  id="akki.sylius_decreasing_price_plugin.order_processor.product_decreasing_price_order_processor">
             <argument type="service" id="sylius.calculator.product_variant_price"/>
-            <argument type="service" id="akki.repository.product_variant_decreasing_price"/>
+            <argument type="service" id="akki.sylius_decreasing_price_plugin.provider.default_product_variant_decreasing_price_provider"/>
+            <argument type="service" id="akki.sylius_decreasing_price_plugin.calculator.chain_product_variant_decreasing_price_calculator"/>
             <tag name="sylius.order_processor" priority="0" />
         </service>
     </services>

@@ -1,0 +1,31 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+
+        <service
+                class="Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\AmountProductVariantDecreasingPriceCalculator"
+                id="akki.sylius_decreasing_price_plugin.calculator.amount_product_variant_decreasing_price_calculator">
+            <tag name="akki.sylius_decreasing_price_plugin.calculator.product_variant_decreasing_price_calculator"/>
+        </service>
+
+        <service
+                class="Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\PercentageProductVariantDecreasingPriceCalculator"
+                id="akki.sylius_decreasing_price_plugin.calculator.percentage_product_variant_decreasing_price_calculator">
+            <tag name="akki.sylius_decreasing_price_plugin.calculator.product_variant_decreasing_price_calculator"/>
+        </service>
+        <service
+                class="Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\NewPriceProductVariantDecreasingPriceCalculator"
+                id="akki.sylius_decreasing_price_plugin.calculator.new_price_product_variant_decreasing_price_calculator">
+            <tag name="akki.sylius_decreasing_price_plugin.calculator.product_variant_decreasing_price_calculator"/>
+        </service>
+
+        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\ChainProductVariantDecreasingPriceCalculator"
+                 id="akki.sylius_decreasing_price_plugin.calculator.chain_product_variant_decreasing_price_calculator">
+            <argument type="tagged_iterator"
+                      tag="akki.sylius_decreasing_price_plugin.calculator.product_variant_decreasing_price_calculator"/>
+        </service>
+
+        <service
+                id="Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\ProductVariantDecreasingPriceCalculatorInterface"
+                alias="akki.sylius_decreasing_price_plugin.calculator.chain_product_variant_decreasing_price_calculator"/>
+    </services>
+</container>
