@@ -15,7 +15,7 @@ final class AmountProductVariantDecreasingPriceCalculator implements ProductVari
 
     public function support(ProductVariantDecreasingPriceInterface $productVariantDecreasingPrice): bool
     {
-        return 'amount' === $productVariantDecreasingPrice->getType();
+        return ProductVariantDecreasingPriceInterface::AMOUNT === $productVariantDecreasingPrice->getType();
     }
 
 }

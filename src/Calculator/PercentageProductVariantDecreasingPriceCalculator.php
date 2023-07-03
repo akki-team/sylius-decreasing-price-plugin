@@ -15,7 +15,7 @@ final class PercentageProductVariantDecreasingPriceCalculator implements Product
 
     public function support(ProductVariantDecreasingPriceInterface $productVariantDecreasingPrice): bool
     {
-        return 'percentage' === $productVariantDecreasingPrice->getType();
+        return ProductVariantDecreasingPriceInterface::PERCENTAGE === $productVariantDecreasingPrice->getType();
     }
 
 }

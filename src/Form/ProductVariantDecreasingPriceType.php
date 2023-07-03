@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Akki\Plugin\SyliusDecreasingPricePlugin\Form;
 
 use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice;
+use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPriceInterface;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -35,12 +36,9 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
                 ]
             )
             ->add('type', ChoiceType::class, [
-                    'choices' => [
-                        'Pourcentage #TODO' => 'percentage',
-                        'Montant #TODO' => 'amount'
-                    ],
+                    'choices' => $this->getTypeChoices(),
                     'constraints' => [
-                        new Choice(choices: ['percentage', 'amount'], groups: ['sylius']),
+                        new Choice(choices: array_values($this->getTypeChoices()), groups: ['sylius']),
                     ],
                 ]
             )
@@ -73,7 +71,7 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
 
             $reduction = $productVariantDecreasingPrice->getReduction();
 
-            if ('amount' === $productVariantDecreasingPrice->getType()) {
+            if (true === in_array($productVariantDecreasingPrice->getType(), [ProductVariantDecreasingPriceInterface::AMOUNT, ProductVariantDecreasingPriceInterface::NEW_PRICE])) {
                 $reduction = $reduction / 100;
             }
 
@@ -86,7 +84,7 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
             $productVariantDecreasingPrice = $event->getData();
             $reduction = $form->get('value')->getData();
 
-            if ('amount' === $productVariantDecreasingPrice->getType()) {
+            if (true === in_array($productVariantDecreasingPrice->getType(), [ProductVariantDecreasingPriceInterface::AMOUNT, ProductVariantDecreasingPriceInterface::NEW_PRICE])) {
                 $reduction = $reduction * 100;
             }
 
@@ -98,4 +96,15 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
     {
         return 'akki_product_variant_decreasing_price';
     }
+
+    private function getTypeChoices(): array
+    {
+        return [
+            'Pourcentage #TODO' => ProductVariantDecreasingPriceInterface::PERCENTAGE,
+            'Montant #TODO' => ProductVariantDecreasingPriceInterface::AMOUNT,
+            'Nouveau prix #TODO' => ProductVariantDecreasingPriceInterface::NEW_PRICE
+        ];
+    }
+
+
 }

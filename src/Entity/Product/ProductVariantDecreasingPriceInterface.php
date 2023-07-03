@@ -9,6 +9,10 @@ use Sylius\Component\Resource\Model\ResourceInterface;
 
 interface ProductVariantDecreasingPriceInterface extends ResourceInterface
 {
+    const PERCENTAGE = 'percentage';
+    const AMOUNT = 'amount';
+    const NEW_PRICE = 'new_price';
+
     public function getVariant(): ProductVariant;
 
     public function setVariant(ProductVariant $variant): void;

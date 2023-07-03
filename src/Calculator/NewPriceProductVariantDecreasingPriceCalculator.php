@@ -15,7 +15,7 @@ final class NewPriceProductVariantDecreasingPriceCalculator implements ProductVa
 
     public function support(ProductVariantDecreasingPriceInterface $productVariantDecreasingPrice): bool
     {
-        return 'new_price' === $productVariantDecreasingPrice->getType();
+        return ProductVariantDecreasingPriceInterface::NEW_PRICE === $productVariantDecreasingPrice->getType();
     }
 
 }
