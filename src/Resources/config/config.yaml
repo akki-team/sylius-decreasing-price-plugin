@@ -1,5 +1,5 @@
 parameters:
-  akki.form.type.product_variant_decreasing_price.validation_groups: [sylius]
+  akki.form.type.product_variant_decreasing_price.validation_groups: [ sylius ]
 
 sylius_grid:
   grids:
@@ -31,8 +31,19 @@ sylius_grid:
         item:
           update:
             type: update
+          duplicate:
+            type: duplicate_product_variant_decreasing_price
+            label: akki.ui.duplicate
+            options:
+              link:
+                route: akki_admin_product_variant_decreasing_price_duplicate
+                parameters:
+                  id: resource.id
           delete:
             type: delete
+  templates:
+    action:
+      duplicate_product_variant_decreasing_price: "@AkkiSyliusDecreasingPricePlugin/ProductVariantDecreasingPrice/Grid/Action/duplicate.html.twig"
 
 sylius_resource:
   resources:
@@ -42,6 +53,7 @@ sylius_resource:
         model: Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPrice
         interface: Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Channel\ProductVariantDecreasingPriceInterface
         form: Akki\Plugin\SyliusDecreasingPricePlugin\Form\ProductVariantDecreasingPriceType
+        controller: Akki\Plugin\SyliusDecreasingPricePlugin\Controller\ProductVariantDecreasingPriceController
 
 sylius_ui:
   events:

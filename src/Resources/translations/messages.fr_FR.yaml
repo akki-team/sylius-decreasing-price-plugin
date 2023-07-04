@@ -1,5 +1,6 @@
 akki:
   ui:
+    duplicate: Dupliquer
     product_variant_decreasing_prices: Prix dégressifs
     product_variant_decreasing_price:
       variant:
