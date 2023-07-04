@@ -1,1 +1,5 @@
-{{ data.minimumQuantity }}{% if data.type == 'percentage' %}%{% else %}€{% endif %}
+
+{% if data.type == 'percentage' %}
+    {{ data.percentage }}%{% else %}
+    €
+{% endif %}

@@ -15,8 +15,8 @@ sylius_grid:
         minimum_quantity:
           label: akki.product_variant_decreasing_price.minimum_quantity.label
           type: string
-        value:
-          label: akki.product_variant_decreasing_price.minimum_quantity.label
+        reduction:
+          label: akki.product_variant_decreasing_price.reduction.label
           type: twig
           sortable: ~
           path: .

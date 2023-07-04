@@ -15,7 +15,7 @@ final class DecreasingPriceMenuListener
         $configurationMenu = $menu->getChild('marketing');
         $configurationMenu
             ->addChild('decreasing_price', ['route' => 'akki_admin_product_variant_decreasing_price_index'])
-            ->setLabel('akki.ui.product_variant_decreasing_price.label')
+            ->setLabel('akki.ui.product_variant_decreasing_prices')
             ->setLabelAttribute('icon', 'sort amount down');
     }
 }

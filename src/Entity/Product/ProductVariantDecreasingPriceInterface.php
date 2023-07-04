@@ -25,9 +25,7 @@ interface ProductVariantDecreasingPriceInterface extends ResourceInterface
 
     public function setType(string $type): void;
 
-    public function getReduction(): ?int;
-
-    public function hasReduction(): bool;
+    public function getReduction(): int;
 
     public function setReduction(int $reduction): void;
 }

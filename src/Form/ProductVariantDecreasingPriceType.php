@@ -8,14 +8,17 @@ use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreas
 use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPriceInterface;
 use Sylius\Bundle\ResourceBundle\Form\Type\AbstractResourceType;
 use Sylius\Bundle\ResourceBundle\Form\Type\ResourceAutocompleteChoiceType;
+use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Symfony\Component\Validator\Constraints\Positive;
 use Symfony\Component\Validator\Constraints\PositiveOrZero;
 
 final class ProductVariantDecreasingPriceType extends AbstractResourceType
@@ -50,46 +53,23 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
                     'required' => true,
                 ]
             )
-            ->add('value', IntegerType::class, [
+            ->add('reduction', NumberType::class, [
                     'constraints' => [
                         new NotNull(groups: ['sylius']),
-                        new PositiveOrZero(groups: ['sylius'])
+                        new Positive(groups: ['sylius'])
                     ],
                     'required' => true,
-                    'mapped' => false
                 ]
             );
 
-        $builder->addEventListener(FormEvents::POST_SET_DATA, function (FormEvent $event) {
-            $form = $event->getForm();
-            /** @var ProductVariantDecreasingPrice $productVariantDecreasingPrice */
-            $productVariantDecreasingPrice = $event->getData();
-
-            if (false === $productVariantDecreasingPrice->hasReduction()) {
-                return;
-            }
-
-            $reduction = $productVariantDecreasingPrice->getReduction();
-
-            if (true === in_array($productVariantDecreasingPrice->getType(), [ProductVariantDecreasingPriceInterface::AMOUNT, ProductVariantDecreasingPriceInterface::NEW_PRICE])) {
-                $reduction = $reduction / 100;
-            }
-
-            $form->get('value')->setData($reduction);
-        });
-
-        $builder->addEventListener(FormEvents::SUBMIT, function (FormEvent $event) {
-            $form = $event->getForm();
-            /** @var ProductVariantDecreasingPrice $productVariantDecreasingPrice */
-            $productVariantDecreasingPrice = $event->getData();
-            $reduction = $form->get('value')->getData();
-
-            if (true === in_array($productVariantDecreasingPrice->getType(), [ProductVariantDecreasingPriceInterface::AMOUNT, ProductVariantDecreasingPriceInterface::NEW_PRICE])) {
-                $reduction = $reduction * 100;
-            }
-
-            $productVariantDecreasingPrice->setReduction($reduction);
-        });
+        $builder
+            ->get('reduction')
+            ->addModelTransformer(new CallbackTransformer(function ($value) {
+                    return round($value / 100, 2);
+                }, function ($value) {
+                    return (int)($value * 100);
+                })
+            );
     }
 
     public function getBlockPrefix(): string

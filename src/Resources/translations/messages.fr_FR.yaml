@@ -1,4 +1,10 @@
 akki:
-    ui:
-        product_variant_decreasing_price:
-            label: Prix dégressifs
+  ui:
+    product_variant_decreasing_prices: Prix dégressifs
+    product_variant_decreasing_price:
+      variant:
+        label: Variant
+      minimum_quantity:
+        label: A partir de
+      reduction:
+        label: Réduction

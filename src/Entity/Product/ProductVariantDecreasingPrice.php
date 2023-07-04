@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product;
 
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
-use Sylius\Component\Channel\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductVariant;
 
 class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInterface
 {
-    protected ?int $id;
+    protected ?int $id = null;
 
     protected ProductVariant $variant;
 
@@ -19,11 +16,9 @@ class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInte
 
     protected string $type = 'percentage';
 
-    protected ?int $percentageReduction = null;
+    protected int $reduction;
 
-    protected ?int $amountReduction = null;
-
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -58,24 +53,13 @@ class ProductVariantDecreasingPrice implements ProductVariantDecreasingPriceInte
         $this->type = $type;
     }
 
-    public function getReduction(): ?int
+    public function getReduction(): int
     {
-        return $this->type === 'percentage' ? $this->percentageReduction : $this->amountReduction;
-    }
-
-    public function hasReduction(): bool
-    {
-        return null !== $this->getReduction();
+        return $this->reduction;
     }
 
     public function setReduction(int $reduction): void
     {
-        if ($this->type === 'percentage') {
-            $this->percentageReduction = $reduction;
-            $this->amountReduction = null;
-        } else {
-            $this->amountReduction = $reduction;
-            $this->percentageReduction = null;
-        }
+        $this->reduction = $reduction;
     }
 }

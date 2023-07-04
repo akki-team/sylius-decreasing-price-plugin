@@ -17,7 +17,6 @@
         </many-to-one>
         <field name="minimumQuantity" type="integer" column="minimum_quantity"/>
         <field name="type" type="string" column="type"/>
-        <field name="amountReduction" type="integer" column="amount_reduction" nullable="true"/>
-        <field name="percentageReduction" type="integer" column="percentage_reduction" nullable="true"/>
+        <field name="reduction" type="integer" column="reduction"/>
     </mapped-superclass>
 </doctrine-mapping>
