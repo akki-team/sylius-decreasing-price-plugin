@@ -1,5 +1,7 @@
-
 {% if data.type == 'percentage' %}
-    {{ data.percentage }}%{% else %}
-    €
+    {{ data.reduction/100 }}%
+{% elseif data.type == 'amount' %}
+    {{ data.reduction|sylius_format_money('EUR', app.user.localeCode) }}
+{% else %}
+    Nouveau prix : {{ data.reduction|sylius_format_money('EUR', app.user.localeCode) }}
 {% endif %}

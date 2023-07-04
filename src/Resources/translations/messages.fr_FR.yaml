@@ -8,3 +8,7 @@ akki:
         label: A partir de
       reduction:
         label: Réduction
+        amount: Montant
+        percentage: Pourcentage
+        new_price: Nouveau prix
+    edit_product_variant_decreasing_price: Modification prix dégressif
