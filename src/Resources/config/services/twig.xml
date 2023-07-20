@@ -1,0 +1,11 @@
+<container xmlns="http://symfony.com/schema/dic/services">
+    <services>
+        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\Twig\ProductVariantDecreasingPriceExtension"
+                 id="akki.sylius_decreasing_price_plugin.twig.product_variant_decreasing_price_extension">
+            <argument type="service"
+                      id="akki.sylius_decreasing_price_plugin.provider.best_reduction_product_variant_decreasing_price_provider"/>
+            <argument type="service" id="sylius.context.channel.composite"/>
+            <tag name="twig.extension" />
+        </service>
+    </services>
+</container>

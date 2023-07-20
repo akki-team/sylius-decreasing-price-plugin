@@ -7,5 +7,17 @@
         <service id="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\ProductVariantDecreasingPriceProviderInterface"
                  alias="akki.sylius_decreasing_price_plugin.provider.default_product_variant_decreasing_price_provider"/>
 
+        <service
+                class="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\BestReductionProductVariantDecreasingPriceProvider"
+                id="akki.sylius_decreasing_price_plugin.provider.best_reduction_product_variant_decreasing_price_provider">
+            <argument type="service"
+                      id="akki.sylius_decreasing_price_plugin.calculator.chain_product_variant_decreasing_price_calculator"/>
+        </service>
+
+        <service
+                id="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\BestReductionProductVariantDecreasingPriceProviderInterface"
+                alias="akki.sylius_decreasing_price_plugin.provider.best_reduction_product_variant_decreasing_price_provider"/>
+
+
     </services>
 </container>
