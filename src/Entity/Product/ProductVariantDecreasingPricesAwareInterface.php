@@ -18,4 +18,6 @@ interface ProductVariantDecreasingPricesAwareInterface
     public function getDecreasingPricesByQuantity(int $quantity): Collection|ArrayCollection|array;
 
     public function getNextDecreasingPrice(int $quantity): ?ProductVariantDecreasingPriceInterface;
+
+    public function getNextDecreasingPrices(int $quantity): Collection|ArrayCollection|array;
 }

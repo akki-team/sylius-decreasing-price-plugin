@@ -59,10 +59,20 @@ trait ProductVariantDecreasingPriceTrait
     public function getNextDecreasingPrice(int $quantity): ?ProductVariantDecreasingPriceInterface
     {
         $decreasingPrice = $this
-            ->getDecreasingPricesByQuantity($quantity)
-            ->matching(Criteria::create()->andWhere(Criteria::expr()->gt('minimumQuantity', $quantity)))
+            ->getNextDecreasingPrices($quantity)
             ->first();
 
         return false !== $decreasingPrice ? $decreasingPrice : null;
+    }
+
+    public function getNextDecreasingPrices(int $quantity): Collection|ArrayCollection|array
+    {
+        $criteria = new Criteria();
+
+        $criteria
+            ->andWhere(Criteria::expr()->gt('minimumQuantity', $quantity))
+            ->orderBy(['minimumQuantity' => Criteria::ASC]);
+
+        return $this->getDecreasingPrices()->matching($criteria);
     }
 }
