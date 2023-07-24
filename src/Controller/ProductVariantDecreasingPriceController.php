@@ -9,7 +9,7 @@ use Sylius\Component\Resource\ResourceActions;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-final class ProductVariantDecreasingPriceController extends ResourceController
+class ProductVariantDecreasingPriceController extends ResourceController
 {
     public function duplicateAction(Request $request): Response
     {
