@@ -53,7 +53,7 @@ final class ProductVariantDecreasingPriceType extends AbstractResourceType
             ->add('reduction', NumberType::class, [
                     'constraints' => [
                         new NotNull(groups: ['sylius']),
-                        new Positive(groups: ['sylius'])
+                        new PositiveOrZero(groups: ['sylius'])
                     ],
                     'required' => true,
                 ]

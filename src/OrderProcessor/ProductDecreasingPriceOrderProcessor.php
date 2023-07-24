@@ -6,7 +6,6 @@ namespace Akki\Plugin\SyliusDecreasingPricePlugin\OrderProcessor;
 
 use Akki\Plugin\SyliusDecreasingPricePlugin\Calculator\ProductVariantDecreasingPriceCalculatorInterface;
 use Akki\Plugin\SyliusDecreasingPricePlugin\Entity\Product\ProductVariantDecreasingPricesAwareInterface;
-use Akki\Plugin\SyliusDecreasingPricePlugin\Provider\ProductVariantDecreasingPriceProviderInterface;
 use Sylius\Component\Core\Calculator\ProductVariantPricesCalculatorInterface;
 use Sylius\Component\Core\Model\OrderItemInterface;
 use Sylius\Component\Order\Model\OrderInterface;
@@ -16,7 +15,6 @@ final class ProductDecreasingPriceOrderProcessor implements OrderProcessorInterf
 {
     public function __construct(
         private readonly ProductVariantPricesCalculatorInterface          $productVariantPricesCalculator,
-        private readonly ProductVariantDecreasingPriceProviderInterface   $productVariantDecreasingPriceProvider,
         private readonly ProductVariantDecreasingPriceCalculatorInterface $productVariantDecreasingPriceCalculator,
     )
     {
@@ -38,7 +36,7 @@ final class ProductDecreasingPriceOrderProcessor implements OrderProcessorInterf
                 continue;
             }
 
-            $productVariantDecreasingPrice = $this->productVariantDecreasingPriceProvider->getDecreasingPrice($variant, $item->getQuantity());
+            $productVariantDecreasingPrice = $variant->getDecreasingPriceByQuantity($item->getQuantity());
 
             if (null === $productVariantDecreasingPrice) {
                 continue;

@@ -1,12 +1,5 @@
 <container xmlns="http://symfony.com/schema/dic/services">
     <services>
-
-        <service class="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\DefaultProductVariantDecreasingPriceProvider"
-                 id="akki.sylius_decreasing_price_plugin.provider.default_product_variant_decreasing_price_provider"/>
-
-        <service id="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\ProductVariantDecreasingPriceProviderInterface"
-                 alias="akki.sylius_decreasing_price_plugin.provider.default_product_variant_decreasing_price_provider"/>
-
         <service
                 class="Akki\Plugin\SyliusDecreasingPricePlugin\Provider\BestReductionProductVariantDecreasingPriceProvider"
                 id="akki.sylius_decreasing_price_plugin.provider.best_reduction_product_variant_decreasing_price_provider">
