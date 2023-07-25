@@ -3,7 +3,7 @@ akki_sylius_admin_product_variant_decreasing_price:
     alias: akki.product_variant_decreasing_price
     section: admin
     templates: "@SyliusAdmin\\Crud"
-    redirect: update
+    redirect: index
     grid: akki_sylius_admin_product_variant_decreasing_price
     permission: true
     vars:
