@@ -39,7 +39,7 @@ trait ProductVariantDecreasingPriceTrait
 
         $decreasingPrice = $this
             ->getDecreasingPricesByQuantity($quantity)
-            ->matching(Criteria::create()->orderBy(['minimumQuantity' => Criteria::ASC]))
+            ->matching(Criteria::create()->orderBy(['minimumQuantity' => Criteria::DESC]))
             ->first();
 
         return false !== $decreasingPrice ? $decreasingPrice : null;
